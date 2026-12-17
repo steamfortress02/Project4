@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSUN Campus Map Quiz</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-shell">
+        <!-- Top HUD Bar: Title, Timer, Progress/Score, High Score, Play Again -->
+        <header class="top-bar">
+            <div class="brand">
+                <span class="brand-badge" aria-hidden="true">CSUN</span>
+                <div class="brand-text">
+                    <h1>CSUN Campus Map Quiz</h1>
+                    <p class="subtitle">COMP 484 — Project 4</p>
+                </div>
+            </div>
+
+            <div class="hud-controls">
+                <!-- Live Elapsed Timer -->
+                <div class="hud-pill" aria-label="Elapsed Time">
+                    <span class="hud-label">Time</span>
+                    <span id="timer-display" class="hud-value mono">00:00.0</span>
+                </div>
+
+                <!-- Live Question Progress and Score -->
+                <div class="hud-pill" aria-label="Quiz Progress and Score">
+                    <span id="progress-display" class="hud-label">Question 1 of 5</span>
+                    <span id="score-display" class="hud-value">0 Correct</span>
+                </div>
+
+                <!-- Persistent High Score -->
+                <div class="hud-pill high-score-pill" aria-label="Best Score">
+                    <span class="hud-label">Best</span>
+                    <span id="high-score-display" class="hud-value mono">--</span>
+                    <button
+                        id="reset-high-score-btn"
+                        class="icon-btn"
+                        type="button"
+                        title="Clear saved high score"
+                        aria-label="Clear saved high score"
+                    >
+                        &times;
+                    </button>
+                </div>
+
+                <!-- Restart Quiz Button -->
+                <button id="play-again-top-btn" class="btn btn-primary" type="button">
+                    Play Again
+                </button>
+            </div>
+        </header>
+
+        <!-- Optional API Key Notice Banner (hidden when GOOGLE_MAPS_API_KEY is set) -->
+        <div id="api-key-banner" class="notice-banner hidden" role="status">
+            <span>
+                <strong>Developer Preview Mode:</strong> No Google Maps API key found in
+                <code>config.js</code>. Paste your key into <code>window.GOOGLE_MAPS_API_KEY</code>
+                for full watermark-free map rendering.
+            </span>
+            <button
+                id="dismiss-banner-btn"
+                class="banner-dismiss"
+                type="button"
+                aria-label="Dismiss notice"
+            >
+                Dismiss
+            </button>
+        </div>
+
+        <!-- Auth Failure Notice (shown only if Google Maps reports an invalid key) -->
+        <div id="auth-error-banner" class="notice-banner notice-error hidden" role="alert">
+            <span>
+                <strong>Google Maps Authentication Error:</strong> Please verify that your
+                <code>GOOGLE_MAPS_API_KEY</code> in <code>config.js</code> is valid and has the
+                Maps JavaScript API enabled.
+            </span>
+        </div>
+
+        <!-- Main Two-Column Quiz Workspace -->
+        <div class="workspace">
+            <!-- Left Panel: Sequential Prompts, Feedback, and Final Summary -->
+            <aside class="quiz-panel" aria-label="Quiz Questions">
+                <div class="panel-header">
+                    <h2>Map Quiz. Please double click on the map the location of:</h2>
+                    <p class="panel-hint">
+                        Panning and zooming are locked. Double-click directly on a building footprint.
+                    </p>
+                </div>
+
+                <!-- Progressive Question List -->
+                <ol id="question-list" class="question-list" aria-live="polite"></ol>
+
+                <!-- Final Result Card (revealed after Question 5) -->
+                <section id="final-summary" class="final-summary hidden" aria-live="polite">
+                    <div id="new-high-score-badge" class="new-record-badge hidden">
+                        New High Score!
+                    </div>
+                    <h3 id="final-headline" class="final-headline">0 Correct, 0 Incorrect</h3>
+                    <div class="final-stats">
+                        <div class="stat-box">
+                            <span class="stat-label">Accuracy</span>
+                            <span id="final-accuracy" class="stat-value">0%</span>
+                        </div>
+                        <div class="stat-box">
+                            <span class="stat-label">Time</span>
+                            <span id="final-time" class="stat-value mono">00:00.0</span>
+                        </div>
+                    </div>
+                    <button id="play-again-summary-btn" class="btn btn-primary btn-block" type="button">
+                        Play Again
+                    </button>
+                </section>
+            </aside>
+
+            <!-- Right Stage: Locked Google Map + Toast + Confetti Canvas -->
+            <main id="map-stage" class="map-stage">
+                <div id="map" class="map-canvas" role="application" aria-label="CSUN Campus Map"></div>
+                <div id="map-toast" class="map-toast hidden" role="status" aria-live="polite"></div>
+                <canvas id="confetti-canvas" class="confetti-canvas" aria-hidden="true"></canvas>
+            </main>
+        </div>
+    </div>
+
+    <!-- Classic scripts so index.html works seamlessly via both file:// and HTTP -->
+    <script src="config.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

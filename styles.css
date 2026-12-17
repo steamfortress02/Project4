@@ -1,0 +1,522 @@
+/* ==========================================================================
+   CSUN Campus Map Quiz — Stylesheet
+   ========================================================================== */
+
+:root {
+    --csun-red: #d22030;
+    --csun-red-dark: #a61724;
+    --charcoal: #1e242b;
+    --surface-bg: #f5f2eb;
+    --panel-bg: #ffffff;
+    --border-color: #ddd6c9;
+    --text-main: #1f2937;
+    --text-muted: #5b6470;
+    --prompt-blue: #1d6fa5;
+    --prompt-blue-active: #155885;
+    --correct-green: #15803d;
+    --correct-bg: #dcfce7;
+    --wrong-red: #b91c1c;
+    --wrong-bg: #fee2e2;
+    --radius-md: 10px;
+    --radius-lg: 14px;
+    --shadow-sm: 0 2px 8px rgba(30, 36, 43, 0.08);
+    --shadow-md: 0 8px 24px rgba(30, 36, 43, 0.12);
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    margin: 0;
+    padding: 0;
+    font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--surface-bg);
+    color: var(--text-main);
+    min-height: 100vh;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.mono {
+    font-variant-numeric: tabular-nums;
+    font-family: Consolas, "Cascadia Mono", "Courier New", monospace;
+}
+
+/* Main Page Shell */
+.app-shell {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 10px 16px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-height: 100vh;
+}
+
+/* Top HUD Bar */
+.top-bar {
+    background-color: var(--charcoal);
+    color: #ffffff;
+    padding: 12px 18px;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.brand-badge {
+    background-color: var(--csun-red);
+    color: #ffffff;
+    font-weight: 800;
+    font-size: 0.9rem;
+    letter-spacing: 0.06em;
+    padding: 7px 11px;
+    border-radius: 8px;
+}
+
+.brand-text h1 {
+    margin: 0;
+    font-size: 1.15rem;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.subtitle {
+    margin: 2px 0 0;
+    font-size: 0.78rem;
+    color: #cbd5e1;
+}
+
+.hud-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+}
+
+.hud-pill {
+    background-color: rgba(255, 255, 255, 0.09);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 999px;
+    padding: 6px 13px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.85rem;
+}
+
+.hud-label {
+    color: #cbd5e1;
+    font-weight: 500;
+}
+
+.hud-value {
+    color: #ffffff;
+    font-weight: 700;
+}
+
+.icon-btn {
+    background: transparent;
+    border: none;
+    color: #cbd5e1;
+    cursor: pointer;
+    font-size: 1rem;
+    line-height: 1;
+    padding: 0 2px;
+    transition: color 0.15s ease;
+}
+
+.icon-btn:hover {
+    color: #ffffff;
+}
+
+/* Buttons */
+.btn {
+    border: none;
+    border-radius: 8px;
+    padding: 9px 16px;
+    font-size: 0.88rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.15s ease, transform 0.1s ease;
+}
+
+.btn:active {
+    transform: translateY(1px);
+}
+
+.btn-primary {
+    background-color: var(--csun-red);
+    color: #ffffff;
+}
+
+.btn-primary:hover {
+    background-color: var(--csun-red-dark);
+}
+
+.btn-block {
+    width: 100%;
+    padding: 11px 16px;
+    font-size: 0.95rem;
+}
+
+/* API Key / Error Banners */
+.notice-banner {
+    background-color: #fffbeb;
+    border: 1px solid #fcd34d;
+    color: #92400e;
+    border-radius: var(--radius-md);
+    padding: 9px 14px;
+    font-size: 0.84rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.notice-banner code {
+    background-color: rgba(146, 64, 14, 0.1);
+    padding: 1px 5px;
+    border-radius: 4px;
+    font-family: Consolas, monospace;
+}
+
+.notice-error {
+    background-color: var(--wrong-bg);
+    border-color: #fca5a5;
+    color: var(--wrong-red);
+}
+
+.banner-dismiss {
+    background: transparent;
+    border: 1px solid currentColor;
+    color: inherit;
+    border-radius: 6px;
+    padding: 3px 9px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+/* Two-Column Workspace */
+.workspace {
+    display: grid;
+    grid-template-columns: 360px 1fr;
+    gap: 14px;
+    flex: 1;
+    min-height: 580px;
+}
+
+/* Left Quiz Panel */
+.quiz-panel {
+    background-color: var(--panel-bg);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+    padding: 14px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.panel-header h2 {
+    margin: 0;
+    font-size: 0.98rem;
+    line-height: 1.3;
+    color: var(--charcoal);
+}
+
+.panel-hint {
+    margin: 4px 0 0;
+    font-size: 0.78rem;
+    color: var(--text-muted);
+}
+
+/* Progressive Question List */
+.question-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.question-item {
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    border: 1px solid var(--border-color);
+    background-color: #faf9f6;
+    animation: slideIn 0.24s ease-out;
+}
+
+.question-item.is-active {
+    border-color: var(--prompt-blue-active);
+    box-shadow: 0 0 0 2px rgba(29, 111, 165, 0.18);
+}
+
+.question-prompt {
+    background-color: var(--prompt-blue);
+    color: #ffffff;
+    padding: 7px 11px;
+    font-size: 0.86rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.question-item.is-active .question-prompt {
+    background-color: var(--prompt-blue-active);
+}
+
+.question-grid-tag {
+    font-size: 0.72rem;
+    font-weight: 600;
+    background-color: rgba(255, 255, 255, 0.2);
+    padding: 2px 7px;
+    border-radius: 999px;
+    white-space: nowrap;
+}
+
+.question-feedback {
+    padding: 5px 11px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.question-feedback.is-correct {
+    background-color: var(--correct-bg);
+    color: var(--correct-green);
+}
+
+.question-feedback.is-wrong {
+    background-color: var(--wrong-bg);
+    color: var(--wrong-red);
+}
+
+.feedback-detail {
+    font-size: 0.76rem;
+    font-weight: 500;
+    opacity: 0.9;
+}
+
+/* Final Summary Card */
+.final-summary {
+    margin-top: auto;
+    border: 2px solid var(--charcoal);
+    border-radius: var(--radius-md);
+    padding: 12px 14px;
+    background-color: #faf9f6;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    animation: slideIn 0.28s ease-out;
+}
+
+.new-record-badge {
+    align-self: flex-start;
+    background: linear-gradient(135deg, #f59e0b, #d97706);
+    color: #ffffff;
+    font-size: 0.76rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    padding: 4px 10px;
+    border-radius: 999px;
+    animation: popIn 0.35s ease-out;
+}
+
+.final-headline {
+    margin: 0;
+    font-size: 1.55rem;
+    font-weight: 800;
+    color: var(--charcoal);
+    line-height: 1.2;
+}
+
+.final-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.stat-box {
+    background-color: #ffffff;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 8px 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.stat-label {
+    font-size: 0.74rem;
+    color: var(--text-muted);
+    font-weight: 600;
+}
+
+.stat-value {
+    font-size: 1.05rem;
+    font-weight: 800;
+    color: var(--charcoal);
+}
+
+/* Right Map Stage */
+.map-stage {
+    position: relative;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    border: 2px solid var(--border-color);
+    box-shadow: var(--shadow-md);
+    background-color: #e5e3df;
+    min-height: 580px;
+}
+
+.map-canvas {
+    width: 100%;
+    height: 100%;
+    min-height: 580px;
+}
+
+.map-toast {
+    position: absolute;
+    top: 16px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 9px 18px;
+    border-radius: 999px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: #ffffff;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22);
+    pointer-events: none;
+    z-index: 10;
+    animation: toastDrop 0.2s ease-out;
+}
+
+.map-toast.is-correct {
+    background-color: var(--correct-green);
+}
+
+.map-toast.is-wrong {
+    background-color: var(--wrong-red);
+}
+
+.confetti-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 15;
+}
+
+/* Map Stage Feedback Animations */
+.map-stage.pulse-correct {
+    animation: mapPulseCorrect 0.65s ease-out;
+}
+
+.map-stage.shake-wrong {
+    animation: mapShakeWrong 0.45s ease-in-out;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes popIn {
+    0% {
+        opacity: 0;
+        transform: scale(0.8);
+    }
+    70% {
+        transform: scale(1.06);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes toastDrop {
+    from {
+        opacity: 0;
+        transform: translate(-50%, -8px);
+    }
+    to {
+        opacity: 1;
+        transform: translate(-50%, 0);
+    }
+}
+
+@keyframes mapPulseCorrect {
+    0% {
+        box-shadow: 0 0 0 0 rgba(21, 128, 61, 0.55);
+        border-color: #16a34a;
+    }
+    100% {
+        box-shadow: 0 0 0 14px rgba(21, 128, 61, 0);
+        border-color: var(--border-color);
+    }
+}
+
+@keyframes mapShakeWrong {
+    0%, 100% {
+        transform: translateX(0);
+        border-color: #dc2626;
+    }
+    20% {
+        transform: translateX(-5px);
+        border-color: #dc2626;
+    }
+    40% {
+        transform: translateX(5px);
+    }
+    60% {
+        transform: translateX(-4px);
+    }
+    80% {
+        transform: translateX(4px);
+    }
+}
+
+/* Responsive Fallback for Smaller Viewports */
+@media (max-width: 960px) {
+    .workspace {
+        grid-template-columns: 1fr;
+    }
+
+    .map-stage,
+    .map-canvas {
+        min-height: 520px;
+    }
+}
